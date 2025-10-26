@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO-LIST</title>
+</head>
+<body>
+    <h1>TODO</h1>
+    <input type="text" id="item">
+    <button onclick="add()">submit</button>
+    <button onclick="remove()">delete</button>
+    <br>
+    <div id="list"></div>
+</body>
+<script>
+    let list= [] 
+   function add()
+   {
+    let item=document.getElementById("item").value
+    list.push(item) 
+    let html=""
+    for (let i= 0;i<list.length;i++){
+        html=html+ `<li>${list[i]} </li>`
+    }  
+    document.getElementById("list").innerHTML=html
+    console.log(list)
+   }
+
+   function remove()
+   {
+    let item=document.getElementById("item").value
+    let html=""
+    list.splice((list.length-1),1)
+    for (let i= 0;i<list.length;i++){
+        html=html+ `<li>${list[i]} </li>`
+    }  
+    document.getElementById("list").innerHTML=html
+    console.log(list)
+   }
+</script>
+</html>
